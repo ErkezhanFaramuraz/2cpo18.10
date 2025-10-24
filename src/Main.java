@@ -1,15 +1,51 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.*;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+class StudentNotFoundException extends Exception {
+    public StudentNotFoundException(String name) {
+        super("Студент " + name + " не найден!");
+    }
+}
+
+class LowGradeException extends Exception {
+    public LowGradeException(String name, int grade) {
+        super("У студента " + name + " низкая оценка: " + grade);
+    }
+}
+
+public class Main {
+
+    public static void findGrade(Map<String, Integer> grades, String student)
+            throws StudentNotFoundException, LowGradeException {
+
+        if (!grades.containsKey(student)) {
+            throw new StudentNotFoundException(student);
+        }
+
+        int grade = grades.get(student);
+
+        if (grade < 50) {
+            throw new LowGradeException(student, grade);
+        }
+
+        System.out.println(student + " имеет удовлетворительную оценку: " + grade);
+    }
+
+    public static void main(String[] args) {
+        Map<String, Integer> grades = new HashMap<>();
+        grades.put("Алия", 85);
+        grades.put("Еркежан", 45);
+        grades.put("Айдар", 60);
+
+        try {
+            findGrade(grades, "Алия");
+            findGrade(grades, "Еркежан");
+            findGrade(grades, "Бекзат");
+        }
+        catch (LowGradeException e) {
+            System.out.println("⚠️ Низкая оценка: " + e.getMessage());
+        }
+        catch (StudentNotFoundException e) {
+            System.out.println("❌ Ошибка: " + e.getMessage());
         }
     }
 }
